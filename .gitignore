@@ -22,6 +22,8 @@
 
 secrets/
 private-secrets/
+worker-secrets/
+worker_secrets/
 credentials/
 private-config/
 
@@ -215,6 +217,15 @@ Desktop.ini
 *.zip
 *.7z
 *.rar
+*.tar
+*.tar.*
+*.tgz
+*.tbz2
+*.txz
+
+backups/
+backup-archives/
+backup_archives/
 
 # ------------------------------------------------------------
 # 12. LOCAL DEVELOPMENT CONFIGURATION

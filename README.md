@@ -141,18 +141,34 @@ The repository is organized into the following primary directories:
 ```text
 SAGA-ENGINE/
 ├── .github/
+│   └── copilot-instructions.md
 ├── apps/
 │   └── dashboard/
+│       ├── app/
+│       ├── components/
+│       ├── lib/
+│       ├── public/
+│       ├── styles/
+│       ├── types/
+│       ├── package.json
+│       └── package-lock.json
 ├── services/
 │   └── telegram-worker/
-├── infrastructure/
-│   └── docker/
-├── supabase/
-│   └── migrations/
+│       └── README.md
 ├── shared/
+│   └── types/
+│       └── README.md
+├── infrastructure/
+│   └── README.md
+├── scripts/
+│   └── README.md
+├── tests/
+│   └── README.md
 ├── docs/
 ├── README.md
 ├── AGENTS.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── .env.example
 └── .gitignore
 ```
@@ -161,17 +177,17 @@ The final directory structure may evolve as the architecture is implemented and 
 
 ## 8. Development Status
 
-**Current Stage:** Documentation and Architecture Planning
+**Current Stage:** Repository Initialization
 
 | Development Area | Status |
 |---|---|
-| Product planning | In progress |
-| System architecture | Planning |
-| Database design | Pending |
-| Security specification | Pending |
-| UI/UX design | Pending |
-| Frontend development | Not started |
-| Worker development | Not started |
+| Product planning | Documented |
+| System architecture | Documented |
+| Database design | Documented |
+| Security specification | Documented; implementation decisions remain unresolved |
+| UI/UX design | Documented |
+| Frontend development | Starter initialized; features not started |
+| Worker development | Placeholder only; implementation not started |
 | Integration testing | Not started |
 | Production deployment | Not started |
 

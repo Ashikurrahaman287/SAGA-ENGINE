@@ -34,7 +34,7 @@ Developers and AI coding assistants must consult relevant ADRs before changing a
 | ADR-003 | Telegram MTProto Integration | Accepted |
 | ADR-004 | Worker Communication Strategy | Accepted |
 | ADR-005 | Telegram Session Security | Accepted |
-| ADR-006 | Queue Architecture | Accepted |
+| ADR-006 | Queue Architecture | Missing / unresolved |
 
 ## 3. Architecture Decisions
 
@@ -121,11 +121,13 @@ Key principles:
 - Backups must be protected.
 - Session revocation and recovery must be supported.
 
-### ADR-006: Queue Architecture
+### ADR-006: Queue Architecture (record missing)
 
 **File:** `ADR-006-QUEUE-ARCHITECTURE.md`
 
-Decision:
+No ADR-006 file is present. The following text was listed in the previous index, but is not an approved or complete decision record:
+
+Unverified index summary:
 
 Use Supabase PostgreSQL as the initial durable queue and authoritative delivery ledger.
 

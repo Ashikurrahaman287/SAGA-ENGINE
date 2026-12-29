@@ -123,7 +123,14 @@ A feature must not be marked TESTED or VERIFIED without supporting evidence.
 | ADR-003: Telegram MTProto | `docs/decisions/ADR-003-TELEGRAM-MTPROTO.md` | DOCUMENTED |
 | ADR-004: Worker Communication | `docs/decisions/ADR-004-WORKER-COMMUNICATION.md` | DOCUMENTED |
 | ADR-005: Session Security | `docs/decisions/ADR-005-SESSION-SECURITY.md` | DOCUMENTED |
-| ADR-006: Queue Architecture | `docs/decisions/ADR-006-QUEUE-ARCHITECTURE.md` | DOCUMENTED |
+| ADR-006: Queue Architecture | `docs/decisions/ADR-006-QUEUE-ARCHITECTURE.md` | MISSING / UNRESOLVED |
+
+### 3.9 Documentation Audit Tasks
+
+| Task | Status | Evidence |
+|---|---|---|
+| Task 00 — Documentation and repository audit | AUDITED | `docs/audits/TASK-00-DOCUMENTATION-AUDIT.md` |
+| Task 00.1 — Documentation structure normalization | COMPLETED | `docs/audits/TASK-00.1-STRUCTURE-NORMALIZATION.md` |
 
 ---
 
@@ -467,10 +474,10 @@ A completed UI alone does not satisfy the definition of completion.
 
 **Documentation:** Preparation phase.
 
-**Implementation:** Not yet verified.
+**Implementation:** UNVERIFIED; no application feature implementation is claimed.
 
-**Testing:** Not yet verified.
+**Testing:** UNVERIFIED; no application tests are claimed as passing.
 
-**Production deployment:** Not yet verified.
+**Production deployment:** UNVERIFIED; no deployment is claimed.
 
 This document is the authoritative progress tracker. It must be updated throughout the project and must always reflect actual repository evidence.
