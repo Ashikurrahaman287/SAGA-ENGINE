@@ -1,0 +1,232 @@
+# ============================================================
+# SAGA ENGINE — ROOT GITIGNORE
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. ENVIRONMENT VARIABLES AND SECRETS
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+.env.worker
+.env.worker.*
+!.env.worker.example
+
+secrets/
+private-secrets/
+credentials/
+private-config/
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+
+# ------------------------------------------------------------
+# 2. TELEGRAM ACCOUNT SESSIONS
+# ------------------------------------------------------------
+
+*.session
+*.session-journal
+*.session-wal
+*.session-shm
+
+sessions/
+telegram-sessions/
+telegram_sessions/
+account-sessions/
+account_sessions/
+
+*.session.enc
+*.session.encrypted
+
+# ------------------------------------------------------------
+# 3. ENCRYPTION MATERIAL
+# ------------------------------------------------------------
+
+encryption-keys/
+encryption_keys/
+key-backups/
+key_backups/
+
+*.masterkey
+*.master-key
+*.encryption-key
+*.secret-key
+
+# ------------------------------------------------------------
+# 4. PYTHON WORKER
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.Python
+python-env/
+venv/
+.venv/
+ENV/
+env/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+*.egg
+*.egg-info/
+dist/
+build/
+
+# ------------------------------------------------------------
+# 5. WORKER LOGS AND TEMPORARY DATA
+# ------------------------------------------------------------
+
+logs/
+worker-logs/
+worker_logs/
+
+*.log
+*.log.*
+*.trace
+
+tmp/
+temp/
+.cache/
+runtime/
+runtime-data/
+runtime_data/
+
+*.pid
+*.sock
+
+# ------------------------------------------------------------
+# 6. LOCAL DATABASES AND DATABASE BACKUPS
+# ------------------------------------------------------------
+
+*.db
+*.sqlite
+*.sqlite3
+
+*.db-journal
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+*.backup
+*.dump
+*.sql.gz
+*.dump.gz
+
+database-backups/
+database_backups/
+db-backups/
+db_backups/
+
+# ------------------------------------------------------------
+# 7. NODE.JS AND NEXT.JS
+# ------------------------------------------------------------
+
+node_modules/
+
+.next/
+out/
+build/
+
+.vercel/
+
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+*.tsbuildinfo
+
+# ------------------------------------------------------------
+# 8. TYPESCRIPT AND TEST ARTIFACTS
+# ------------------------------------------------------------
+
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+*.snap.tmp
+
+# ------------------------------------------------------------
+# 9. DOCKER LOCAL DATA
+# ------------------------------------------------------------
+
+docker-data/
+docker_data/
+docker-volumes/
+docker_volumes/
+
+volumes/
+local-volumes/
+
+# Do not commit local Docker override configuration.
+docker-compose.override.yml
+compose.override.yaml
+
+# ------------------------------------------------------------
+# 10. EDITOR AND OPERATING SYSTEM
+# ------------------------------------------------------------
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------------------------
+# 11. TEMPORARY EXPORTS AND ARCHIVES
+# ------------------------------------------------------------
+
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
+
+*.zip
+*.7z
+*.rar
+
+# ------------------------------------------------------------
+# 12. LOCAL DEVELOPMENT CONFIGURATION
+# ------------------------------------------------------------
+
+.local/
+.local-data/
+.local_data/
+
+development-secrets/
+production-secrets/
+
+# ------------------------------------------------------------
+# END OF SAGA ENGINE GITIGNORE
+# ------------------------------------------------------------
