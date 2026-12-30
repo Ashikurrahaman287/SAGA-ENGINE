@@ -175,7 +175,31 @@ SAGA-ENGINE/
 
 The final directory structure may evolve as the architecture is implemented and documented.
 
-## 8. Development Status
+## 8. Local Environment Setup
+
+Dashboard:
+
+```powershell
+cd apps/dashboard
+Copy-Item .env.local.example .env.local
+npm install
+npm run dev
+```
+
+Optional Supabase values may remain unset until Supabase is implemented. No real Supabase or Telegram credential is required for dashboard initialization or Task 02 tests.
+
+Worker:
+
+```powershell
+cd services/telegram-worker
+Copy-Item .env.worker.example .env.worker
+```
+
+The worker template contains no static token, service-role key, signing key, HPKE key, Telegram API credential, or session file. ADR-007 and ADR-008 remain Proposed and are not implementation authorization.
+
+See `docs/03-database-backend/ENVIRONMENT_CONFIGURATION.md` and `docs/04-security/SECRET_MANAGEMENT.md` for variable boundaries and secret-handling rules.
+
+## 9. Development Status
 
 **Current Stage:** Repository Initialization
 
@@ -186,12 +210,12 @@ The final directory structure may evolve as the architecture is implemented and 
 | Database design | Documented |
 | Security specification | Documented; implementation decisions remain unresolved |
 | UI/UX design | Documented |
-| Frontend development | Starter initialized; features not started |
-| Worker development | Placeholder only; implementation not started |
+| Frontend development | Starter initialized; environment foundation configured; features not started |
+| Worker development | Placeholder and environment template only; implementation not started |
 | Integration testing | Not started |
 | Production deployment | Not started |
 
-## 9. Development Philosophy
+## 10. Development Philosophy
 
 SAGA Engine follows a documentation-first, modular development approach.
 
@@ -204,7 +228,7 @@ Every major implementation phase must have:
 
 GitHub Copilot may assist with implementation, but architectural and security decisions must follow the approved project documentation.
 
-## 10. Important Project Constraints
+## 11. Important Project Constraints
 
 1. The application is initially designed for private, single-administrator use.
 2. Telegram operations must be performed through authenticated user accounts.
@@ -214,7 +238,7 @@ GitHub Copilot may assist with implementation, but architectural and security de
 6. The system must remain maintainable and extensible.
 7. Telegram's terms, API rules, and anti-abuse restrictions must be respected.
 
-## 11. Future Development Possibilities
+## 12. Future Development Possibilities
 
 Potential future enhancements include:
 

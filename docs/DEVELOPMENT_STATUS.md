@@ -134,6 +134,7 @@ A feature must not be marked TESTED or VERIFIED without supporting evidence.
 | Task 01 — Repository initialization | COMPLETED | `docs/audits/TASK-01-REPOSITORY-INITIALIZATION.md` |
 | Task 00.2 — Secure Telegram authentication challenge architecture | PROPOSED / OWNER REVIEW REQUIRED | `docs/audits/TASK-00.2-AUTH-CHALLENGE-SECURITY.md` |
 | Task 00.3 — Worker identity and credential architecture | PROPOSED / OWNER REVIEW REQUIRED | `docs/audits/TASK-00.3-WORKER-IDENTITY-SECURITY.md` |
+| Task 02 — Environment and configuration foundation | COMPLETED | `docs/audits/TASK-02-ENVIRONMENT-CONFIGURATION.md` |
 
 ---
 
@@ -156,9 +157,9 @@ The following sections begin as NOT STARTED. Update them only after implementati
 - [x] Next.js dashboard initialized.
 - [x] Python worker placeholder added.
 - [ ] Docker development environment configured.
-- [ ] Shared configuration established.
-- [ ] Linting and formatting configured.
-- [ ] Test infrastructure configured.
+- [x] Shared configuration established for the Task 02 environment scope.
+- [x] Linting configured; formatter remains optional and not required for this foundation task.
+- [x] Environment configuration test infrastructure configured.
 - [ ] GitHub Actions CI configured.
 
 ### Phase 02 — Frontend Design System
