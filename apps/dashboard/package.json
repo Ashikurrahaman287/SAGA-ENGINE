@@ -12,7 +12,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:environment && npm run test:supabase",
+    "test": "npm run test:environment && npm run test:supabase && npm run test:migrations",
+    "test:migrations": "node --test ../../tests/database/migrations.test.mjs",
+    "validate:migrations": "node ../../scripts/validate-migrations.mjs",
     "test:environment": "tsx --test tests/environment.test.ts",
     "test:supabase": "tsx --test tests/supabase.test.ts"
   },

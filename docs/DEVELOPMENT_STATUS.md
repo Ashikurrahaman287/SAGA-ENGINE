@@ -137,7 +137,7 @@ A feature must not be marked TESTED or VERIFIED without supporting evidence.
 | Task 02 — Environment and configuration foundation | COMPLETED | `docs/audits/TASK-02-ENVIRONMENT-CONFIGURATION.md` |
 | Task 03 — Dashboard foundation | COMPLETED | `docs/audits/TASK-03-DASHBOARD-FOUNDATION.md` |
 | Task 04 — Supabase integration foundation | COMPLETED | `docs/audits/TASK-04-SUPABASE-INTEGRATION.md` |
-| Task 03 — Dashboard foundation | COMPLETED | `docs/audits/TASK-03-DASHBOARD-FOUNDATION.md` |
+| Task 05 — Database schema and migration foundation | COMPLETED — STATIC / LIVE SQL UNVERIFIED | `docs/audits/TASK-05-DATABASE-SCHEMA-MIGRATIONS.md` |
 
 ---
 
@@ -178,6 +178,12 @@ The following sections begin as NOT STARTED. Update them only after implementati
 - [ ] Loading and error states implemented.
 
 ### Phase 03 — Supabase Foundation
+
+- [x] Migration directory and static validation foundation established.
+- [x] Minimal `profiles` migration prepared and structurally validated.
+- [ ] Supabase project configured.
+- [ ] `profiles` migration applied to a disposable or approved database.
+- [ ] Live foreign-key and RLS behavior verified.
 
 - [ ] Supabase project configured; Task 04 public/server integration foundation is present.
 - [ ] Database migrations created.

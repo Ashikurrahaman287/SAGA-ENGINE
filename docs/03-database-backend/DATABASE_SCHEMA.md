@@ -48,11 +48,23 @@ The database must follow these principles:
 
 ## 3. Database Architecture
 
-The initial schema contains the following primary tables:
+### Task 05 implemented foundation
+
+Task 05 implements one foundational table:
+
+| Table | Responsibility | Status |
+|---|---|---|
+| `profiles` | Supabase Auth-linked profile metadata | Implemented by migration foundation |
+
+Organization, audit, Telegram, worker, campaign, message, queue, delivery, and session tables remain planned or deferred.
+
+### Planned and deferred schema
+
+The following table list is architectural planning only and must not be treated as implemented:
 
 | Table | Responsibility |
 |---|---|
-| `profiles` | Administrator profile |
+| `profiles` | Administrator/profile metadata; one implemented foundation table |
 | `telegram_accounts` | Connected Telegram account metadata |
 | `telegram_groups` | Telegram group and channel metadata |
 | `account_groups` | Account-to-group relationships |
@@ -122,14 +134,21 @@ Supabase Auth remains responsible for authentication credentials.
 
 | Column | Type | Constraints | Description |
 |---|---|---|---|
-| `id` | UUID | PK, references `auth.users.id` | Administrator ID |
-| `display_name` | TEXT | Nullable | Display name |
-| `avatar_url` | TEXT | Nullable | Profile image reference |
-| `role` | TEXT | Default `admin` | Application role |
+| `id` | UUID | PK, references `auth.users.id` | Profile owner ID |
+| `display_name` | TEXT | Nullable, max 100 characters | Optional display name |
 | `created_at` | TIMESTAMPTZ | Not null | Creation time |
 | `updated_at` | TIMESTAMPTZ | Not null | Last update |
 
-### Rules
+### Task 05 implementation rules
+
+- RLS is enabled.
+- Authenticated users may select and update only the profile matching `auth.uid()`.
+- Anonymous access is revoked.
+- Insert/delete permissions are intentionally not granted.
+- No administrator allowlist or role column is implemented.
+- Profile creation and full authentication lifecycle remain deferred.
+
+### General rules
 
 - No public registration.
 - Only explicitly authorized administrators may access the dashboard.
