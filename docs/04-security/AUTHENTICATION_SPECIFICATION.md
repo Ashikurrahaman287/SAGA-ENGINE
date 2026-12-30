@@ -264,8 +264,11 @@ sequenceDiagram
     Telegram-->>Worker: Verification challenge
     Worker->>Supabase: Update challenge status
     Admin->>Dashboard: Submit verification code
-    Dashboard->>Supabase: Secure challenge submission
-    Worker->>Supabase: Retrieve challenge input
+    Dashboard->>Dashboard: Validate administrator and request context
+    Dashboard->>Supabase: Publish encrypted challenge ciphertext
+    Worker->>Supabase: Atomically claim encrypted challenge
+    Supabase-->>Worker: Ciphertext and claim nonce
+    Worker->>Worker: Decrypt locally
     Worker->>Telegram: Submit verification code
     Telegram-->>Worker: Authentication result
     Worker->>Worker: Protect local session
@@ -376,7 +379,7 @@ Some Telegram accounts use an additional password.
 
 ## 10. Authentication Input Transport
 
-The system must implement a secure mechanism for passing short-lived verification inputs between the dashboard and worker.
+**Proposed architecture:** See `TELEGRAM_AUTH_CHALLENGE_SECURITY.md`. The proposed design uses worker-public-key encryption for short-lived verification inputs between the Next.js server and local worker.
 
 ### Required properties
 
@@ -388,6 +391,17 @@ The system must implement a secure mechanism for passing short-lived verificatio
 - Single-use consumption where possible.
 - Restricted database permissions.
 - No plaintext logging.
+
+The proposed implementation remains unapproved and unimplemented. Supabase may store ciphertext and non-secret challenge metadata only. A normal dashboard role or ordinary worker role must not retrieve plaintext or bypass the restricted claim/consume RPCs.
+
+### Unresolved dependencies
+
+- Concrete worker identity and credential verification are not yet approved.
+- A worker public-key registration and revocation process is not yet implemented.
+- The exact HPKE runtime libraries and key compatibility tests are not yet selected.
+- The 5-minute TTL and attempt limits require owner approval.
+
+These unresolved items must not be interpreted as implementation authorization.
 - No exposure through general account APIs.
 
 ### Storage approach

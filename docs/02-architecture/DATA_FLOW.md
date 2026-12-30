@@ -161,8 +161,11 @@ sequenceDiagram
     TG-->>Worker: Verification challenge
     Worker->>DB: Update challenge status
     Admin->>UI: Provide verification input
-    UI->>DB: Submit protected authentication response
-    Worker->>DB: Retrieve authorized response
+    UI->>UI: Next.js server validates owner and request
+    UI->>DB: Publish encrypted challenge ciphertext
+    Worker->>DB: Atomically claim assigned challenge
+    DB-->>Worker: Ciphertext and claim nonce
+    Worker->>Worker: Decrypt locally
     Worker->>TG: Complete authentication
     TG-->>Worker: Authentication result
     Worker->>Worker: Protect local session
@@ -184,7 +187,18 @@ They must:
 - Never be persisted as ordinary account metadata.
 - Be deleted after successful authentication or expiration.
 
-The worker must never return raw Telegram session material to the dashboard.
+The proposed secure exchange is documented in `../04-security/TELEGRAM_AUTH_CHALLENGE_SECURITY.md`. Under that proposal:
+
+1. The dashboard sends plaintext challenge input only to the Next.js server over HTTPS.
+2. The Next.js server validates the administrator and challenge context.
+3. The server encrypts the challenge to the active public key registered by the assigned worker.
+4. Supabase stores the ciphertext and non-secret metadata, not plaintext challenge values.
+5. The worker claims the challenge through an atomic restricted RPC and decrypts it locally.
+6. The worker submits the challenge to Telegram and reports a safe consumed, failed, expired, revoked, or unknown outcome.
+
+This proposal does not introduce an inbound public worker endpoint. It remains unimplemented and requires owner approval, a resolved worker identity mechanism, and runtime cryptographic verification.
+
+The worker must never return raw Telegram session material or plaintext challenge input to the dashboard.
 
 ### 6.3 Session ownership
 

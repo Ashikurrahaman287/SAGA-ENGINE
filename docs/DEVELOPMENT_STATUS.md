@@ -132,6 +132,7 @@ A feature must not be marked TESTED or VERIFIED without supporting evidence.
 | Task 00 — Documentation and repository audit | AUDITED | `docs/audits/TASK-00-DOCUMENTATION-AUDIT.md` |
 | Task 00.1 — Documentation structure normalization | COMPLETED | `docs/audits/TASK-00.1-STRUCTURE-NORMALIZATION.md` |
 | Task 01 — Repository initialization | COMPLETED | `docs/audits/TASK-01-REPOSITORY-INITIALIZATION.md` |
+| Task 00.2 — Secure Telegram authentication challenge architecture | PROPOSED / OWNER REVIEW REQUIRED | `docs/audits/TASK-00.2-AUTH-CHALLENGE-SECURITY.md` |
 
 ---
 

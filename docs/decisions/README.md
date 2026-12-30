@@ -35,6 +35,7 @@ Developers and AI coding assistants must consult relevant ADRs before changing a
 | ADR-004 | Worker Communication Strategy | Accepted |
 | ADR-005 | Telegram Session Security | Accepted |
 | ADR-006 | Queue Architecture | Missing / unresolved |
+| ADR-007 | Secure Telegram Authentication Challenge Exchange | Proposed |
 
 ## 3. Architecture Decisions
 
@@ -140,6 +141,15 @@ Key principles:
 - Controlled retry policies.
 - Unknown delivery outcome reconciliation.
 - Redis remains optional.
+
+### ADR-007: Secure Telegram Authentication Challenge Exchange
+
+**File:** `ADR-007-SECURE-TELEGRAM-AUTH-CHALLENGE-EXCHANGE.md`
+**Status:** Proposed — owner approval required
+
+This proposal uses worker-public-key HPKE challenge encryption with Supabase ciphertext metadata and atomic worker claims. It does not change the accepted outbound-only worker architecture.
+
+Implementation is not authorized until worker identity, key enrollment, cryptographic runtime compatibility, and owner approval are resolved.
 
 ## 4. Current Architecture Summary
 
