@@ -14,6 +14,7 @@ import { SummaryCard } from "@/components/dashboard/summary-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatusPill } from "@/components/ui/status-pill";
+import { getSupabaseConnectionStatus } from "@/lib/supabase/status";
 
 export const metadata: Metadata = {
   title: "Overview",
@@ -47,14 +48,21 @@ const summaryCards = [
   },
 ];
 
-const components = [
-  { name: "Dashboard", status: "Ready", icon: HardDrive, tone: "success" as const },
-  { name: "Supabase", status: "Not connected", icon: Database, tone: "neutral" as const },
-  { name: "Local Worker", status: "Not configured", icon: Server, tone: "neutral" as const },
-  { name: "Telegram Integration", status: "Not configured", icon: Activity, tone: "neutral" as const },
-];
+export default async function DashboardPage() {
+  const supabaseStatus = await getSupabaseConnectionStatus();
+  const supabaseTone = supabaseStatus.status === "connected"
+    ? "success" as const
+    : supabaseStatus.status === "connection-failed"
+      ? "danger" as const
+      : "neutral" as const;
 
-export default function DashboardPage() {
+  const components = [
+    { name: "Dashboard", status: "Ready", icon: HardDrive, tone: "success" as const },
+    { name: "Supabase", status: supabaseStatus.label, icon: Database, tone: supabaseTone },
+    { name: "Local Worker", status: "Not configured", icon: Server, tone: "neutral" as const },
+    { name: "Telegram Integration", status: "Not configured", icon: Activity, tone: "neutral" as const },
+  ];
+
   return (
     <>
       <PageHeader

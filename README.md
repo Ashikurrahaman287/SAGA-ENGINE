@@ -186,7 +186,7 @@ npm install
 npm run dev
 ```
 
-Optional Supabase values may remain unset until Supabase is implemented. No real Supabase or Telegram credential is required for dashboard initialization or Task 02 tests.
+Task 04 provides browser/server Supabase client foundations. Optional Supabase values may remain unset; without a configured project, the dashboard displays `Not configured`. No real Supabase or Telegram credential is required for dashboard initialization or tests.
 
 Worker:
 
@@ -201,7 +201,7 @@ See `docs/03-database-backend/ENVIRONMENT_CONFIGURATION.md` and `docs/04-securit
 
 ## 9. Development Status
 
-**Current Stage:** Task 03 — Dashboard Foundation
+**Current Stage:** Task 04 — Supabase Integration Foundation
 
 | Development Area | Status |
 |---|---|
@@ -210,7 +210,7 @@ See `docs/03-database-backend/ENVIRONMENT_CONFIGURATION.md` and `docs/04-securit
 | Database design | Documented |
 | Security specification | Documented; implementation decisions remain unresolved |
 | UI/UX design | Documented |
-| Frontend development | Dashboard foundation implemented; operational features not started |
+| Frontend development | Dashboard and Supabase foundation implemented; operational features not started |
 | Worker development | Placeholder and environment template only; implementation not started |
 | Integration testing | Not started |
 | Production deployment | Not started |

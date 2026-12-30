@@ -136,6 +136,8 @@ A feature must not be marked TESTED or VERIFIED without supporting evidence.
 | Task 00.3 — Worker identity and credential architecture | PROPOSED / OWNER REVIEW REQUIRED | `docs/audits/TASK-00.3-WORKER-IDENTITY-SECURITY.md` |
 | Task 02 — Environment and configuration foundation | COMPLETED | `docs/audits/TASK-02-ENVIRONMENT-CONFIGURATION.md` |
 | Task 03 — Dashboard foundation | COMPLETED | `docs/audits/TASK-03-DASHBOARD-FOUNDATION.md` |
+| Task 04 — Supabase integration foundation | COMPLETED | `docs/audits/TASK-04-SUPABASE-INTEGRATION.md` |
+| Task 03 — Dashboard foundation | COMPLETED | `docs/audits/TASK-03-DASHBOARD-FOUNDATION.md` |
 
 ---
 
@@ -177,7 +179,7 @@ The following sections begin as NOT STARTED. Update them only after implementati
 
 ### Phase 03 — Supabase Foundation
 
-- [ ] Supabase project configured.
+- [ ] Supabase project configured; Task 04 public/server integration foundation is present.
 - [ ] Database migrations created.
 - [ ] Initial tables implemented.
 - [ ] Foreign-key relationships implemented.
