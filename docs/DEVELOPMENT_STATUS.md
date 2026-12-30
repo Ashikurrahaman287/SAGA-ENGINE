@@ -135,6 +135,7 @@ A feature must not be marked TESTED or VERIFIED without supporting evidence.
 | Task 00.2 — Secure Telegram authentication challenge architecture | PROPOSED / OWNER REVIEW REQUIRED | `docs/audits/TASK-00.2-AUTH-CHALLENGE-SECURITY.md` |
 | Task 00.3 — Worker identity and credential architecture | PROPOSED / OWNER REVIEW REQUIRED | `docs/audits/TASK-00.3-WORKER-IDENTITY-SECURITY.md` |
 | Task 02 — Environment and configuration foundation | COMPLETED | `docs/audits/TASK-02-ENVIRONMENT-CONFIGURATION.md` |
+| Task 03 — Dashboard foundation | COMPLETED | `docs/audits/TASK-03-DASHBOARD-FOUNDATION.md` |
 
 ---
 
@@ -170,6 +171,7 @@ The following sections begin as NOT STARTED. Update them only after implementati
 - [ ] Sidebar implemented.
 - [ ] Header implemented.
 - [ ] Reusable UI components implemented.
+- [x] Task 03 foundation shell, navigation, overview states, and placeholder routes implemented.
 - [ ] Responsive layouts implemented.
 - [ ] Loading and error states implemented.
 

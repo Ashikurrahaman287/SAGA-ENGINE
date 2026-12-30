@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { AppShell } from "@/components/app-shell";
 import { siteConfig } from "@/lib/site";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Setup`,
+  title: {
+    default: `${siteConfig.name} | Overview`,
+    template: `%s | ${siteConfig.name}`,
+  },
   description: siteConfig.description,
   icons: {
     icon: "/favicon.svg",
@@ -17,7 +21,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

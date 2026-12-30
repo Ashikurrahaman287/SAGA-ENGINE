@@ -12,7 +12,7 @@
 
 This document defines the functional and visual requirements of the SAGA Engine Overview Dashboard.
 
-The dashboard is the primary landing page after administrator authentication.
+The dashboard is the primary landing page after administrator authentication. Task 03 provides the navigation and visual foundation only; module states, backend values, and external service status remain honest placeholders until their implementation tasks are approved and completed.
 
 It must provide a clear overview of:
 
