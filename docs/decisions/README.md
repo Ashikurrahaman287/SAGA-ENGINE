@@ -36,6 +36,7 @@ Developers and AI coding assistants must consult relevant ADRs before changing a
 | ADR-005 | Telegram Session Security | Accepted |
 | ADR-006 | Queue Architecture | Missing / unresolved |
 | ADR-007 | Secure Telegram Authentication Challenge Exchange | Proposed |
+| ADR-008 | Worker Identity and Credential Architecture | Proposed |
 
 ## 3. Architecture Decisions
 
@@ -150,6 +151,15 @@ Key principles:
 This proposal uses worker-public-key HPKE challenge encryption with Supabase ciphertext metadata and atomic worker claims. It does not change the accepted outbound-only worker architecture.
 
 Implementation is not authorized until worker identity, key enrollment, cryptographic runtime compatibility, and owner approval are resolved.
+
+### ADR-008: Worker Identity and Credential Architecture
+
+**File:** `ADR-008-WORKER-IDENTITY-AND-CREDENTIALS.md`
+**Status:** Proposed — owner approval required
+
+This proposal uses an Ed25519 signing identity for authenticated worker requests and a separate X25519 HPKE key for Task 00.2 challenge ciphertext. It requires administrator-approved enrollment, signed canonical requests, nonce replay protection, and per-key revocation.
+
+No service-role credential or static shared worker token is proposed as ordinary worker authentication.
 
 ## 4. Current Architecture Summary
 

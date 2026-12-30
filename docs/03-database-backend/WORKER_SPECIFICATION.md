@@ -221,6 +221,25 @@ flowchart TD
 - A failed Telegram account must not crash unrelated account operations.
 - The worker must report degraded health when necessary.
 
+### Proposed identity and credential startup model
+
+**Status:** Proposed by Task 00.3; implementation not authorized.
+
+Before polling or processing work, the worker must complete the proposed identity sequence in `../04-security/WORKER_IDENTITY_AND_CREDENTIAL_SECURITY.md`:
+
+1. Load the active Ed25519 signing private key from protected local storage.
+2. Load the active X25519 HPKE private key from separate protected storage.
+3. Authenticate the worker with a signed Supabase RPC request.
+4. Verify that the server-derived worker ID, signing key, worker status, and key fingerprint are active.
+5. Reject startup when signing or worker status is suspended, revoked, expired, or ambiguous.
+6. Start heartbeat and challenge/job polling only after signed authentication succeeds.
+
+The worker must not use a caller-supplied worker ID as identity proof. It must not use a Supabase service-role key or administrator browser token as its normal credential.
+
+Every privileged worker request must use the canonical Ed25519 request signature, timestamp, unique nonce, canonical path, and body hash specified in the proposed security document.
+
+The worker identity key and HPKE encryption key are separate. Registration of an HPKE public key is permitted only after the Ed25519 identity key is active and verified.
+
 ## 6. Worker Orchestrator
 
 The orchestrator coordinates worker modules.

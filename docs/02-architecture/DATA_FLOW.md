@@ -89,9 +89,64 @@ Not all data has the same sensitivity.
 
 Sensitive authentication material must never be copied into ordinary application tables or browser responses.
 
-## 5. Administrator Authentication Flow
+## 5. Worker Enrollment and Request Authentication Flow
 
-### 5.1 Login
+### 5.1 Proposed worker enrollment
+
+The worker is enrolled without a public inbound endpoint.
+
+1. The authenticated administrator creates a short-lived, single-use worker enrollment authorization in Supabase.
+2. Supabase stores only a hash of the enrollment secret and expires it after 15 minutes in the proposed design.
+3. The worker generates separate local Ed25519 signing and X25519 HPKE key pairs.
+4. The worker redeems the authorization through outbound HTTPS and proves possession of the Ed25519 private key.
+5. Supabase atomically consumes the authorization and registers both public keys as pending.
+6. The dashboard displays Ed25519 and X25519 fingerprints for administrator verification.
+7. The administrator activates the worker and keys only after fingerprint confirmation.
+8. The worker starts signed heartbeat and polling requests.
+
+```mermaid
+sequenceDiagram
+    actor Admin
+    participant UI as Dashboard
+    participant DB as Supabase
+    participant Worker as Local Worker
+
+    Admin->>UI: Create worker enrollment
+    UI->>DB: Create single-use authorization
+    DB-->>UI: Authorization ID and secret metadata
+    UI-->>Admin: Transfer authorization to local setup
+    Worker->>Worker: Generate Ed25519 and X25519 key pairs
+    Worker->>DB: Outbound HTTPS redemption with signed proof
+    DB->>DB: Verify and consume authorization atomically
+    DB-->>UI: Pending worker and key fingerprints
+    DB-->>Worker: Enrollment pending status
+    Admin->>UI: Confirm key fingerprints
+    UI->>DB: Activate worker and signing key
+    DB-->>Worker: Worker active status
+    Worker->>DB: Signed heartbeat and polling requests
+```
+
+A caller-provided `worker_id` is never proof of identity. Supabase derives it from the verified signing public key and approved enrollment record.
+
+### 5.2 Signed request authentication
+
+Every privileged worker request includes:
+
+- Server-issued worker ID.
+- Active Ed25519 signing-key ID.
+- Server UTC timestamp.
+- Unique request nonce.
+- Canonical HTTP method and path.
+- SHA-256 body hash.
+- Ed25519 signature.
+
+Supabase verifies the canonical message, key status, timestamp window, and nonce replay ledger before executing a privileged RPC. Revoked or suspended worker keys fail closed.
+
+The proposed worker signing private key, HPKE private key, Telegram API credentials, Telegram session key, and Supabase server credentials remain separate assets.
+
+## 6. Administrator Authentication Flow
+
+### 6.1 Login
 
 1. Administrator opens the dashboard.
 2. Dashboard displays the login interface.
@@ -116,7 +171,7 @@ sequenceDiagram
     UI-->>Admin: Open dashboard
 ```
 
-### 5.2 Security requirements
+### 6.2 Security requirements
 
 - Public registration must be disabled.
 - Only the authorized administrator may access protected functionality.
@@ -125,13 +180,13 @@ sequenceDiagram
 - Logout must invalidate the application session.
 - Authentication tokens must not appear in application logs.
 
-## 6. Telegram Account Authentication Flow
+## 7. Telegram Account Authentication Flow
 
 Telegram authentication is a separate process from administrator login.
 
 The dashboard administrator authorizes a Telegram account through the worker.
 
-### 6.1 Proposed authentication workflow
+### 7.1 Proposed authentication workflow
 
 1. Administrator selects Add Telegram Account.
 2. Dashboard creates an authentication request in Supabase.
@@ -174,7 +229,7 @@ sequenceDiagram
     DB-->>UI: Connected account
 ```
 
-### 6.2 Authentication data protection
+### 7.2 Authentication data protection
 
 Verification codes and two-step verification passwords are highly sensitive.
 
@@ -200,7 +255,7 @@ This proposal does not introduce an inbound public worker endpoint. It remains u
 
 The worker must never return raw Telegram session material or plaintext challenge input to the dashboard.
 
-### 6.3 Session ownership
+### 7.3 Session ownership
 
 The local worker owns the Telegram sessions.
 
@@ -208,7 +263,7 @@ Supabase stores account metadata and operational status, not plaintext session c
 
 If the local session is lost, the account may require reauthentication.
 
-## 7. Account Synchronization Flow
+## 8. Account Synchronization Flow
 
 After authentication, the worker can synchronize account metadata.
 
@@ -232,7 +287,7 @@ Information may include:
 
 Do not store unnecessary personal information.
 
-## 8. Group Synchronization Flow
+## 9. Group Synchronization Flow
 
 Group synchronization retrieves group and channel information from authorized Telegram accounts.
 
@@ -256,7 +311,7 @@ Group synchronization retrieves group and channel information from authorized Te
 - Verify current permissions before campaign execution.
 - Do not automatically add accounts to groups.
 
-## 9. Message Creation Flow
+## 10. Message Creation Flow
 
 Messages are created in the dashboard.
 
@@ -287,7 +342,7 @@ Once a campaign is approved, its message content must be frozen in an immutable 
 
 Editing the original message template must not silently change an already approved campaign.
 
-## 10. Campaign Creation Flow
+## 11. Campaign Creation Flow
 
 A campaign combines a message with a set of authorized accounts and groups.
 
@@ -331,7 +386,7 @@ The snapshot should preserve:
 
 The snapshot must be immutable after approval.
 
-## 11. Job Creation and Worker Polling
+## 12. Job Creation and Worker Polling
 
 Supabase is the durable job ledger.
 
@@ -370,7 +425,7 @@ sequenceDiagram
 - Database transitions must be transaction-safe.
 - A worker must not execute an unclaimed job.
 
-## 12. Telegram Message Execution Flow
+## 13. Telegram Message Execution Flow
 
 After a job is claimed, the worker performs the Telegram operation.
 
@@ -407,7 +462,7 @@ sequenceDiagram
     UI-->>UI: Update execution interface
 ```
 
-## 13. Delivery Status Flow
+## 14. Delivery Status Flow
 
 Every delivery job must have an explicit state.
 
@@ -450,7 +505,7 @@ stateDiagram-v2
 
 A job must not be reported as successfully delivered merely because the worker attempted to send it.
 
-## 14. Delivery Reliability and Ambiguous Outcomes
+## 15. Delivery Reliability and Ambiguous Outcomes
 
 Telegram message submission is an external side effect.
 
@@ -476,7 +531,7 @@ The system cannot automatically assume that the message was not sent.
 - Reconcile using available evidence where possible.
 - Require manual review when the result cannot be established.
 
-## 15. Worker Heartbeat Flow
+## 16. Worker Heartbeat Flow
 
 The worker sends periodic heartbeat updates to Supabase.
 
@@ -503,7 +558,7 @@ Do not rely solely on a persisted Boolean `is_online` field.
 
 A worker that stops sending heartbeats must eventually appear offline.
 
-## 16. Realtime Dashboard Updates
+## 17. Realtime Dashboard Updates
 
 Supabase Realtime may be used to improve the dashboard experience.
 
@@ -523,7 +578,7 @@ If the browser disconnects from Realtime, it must recover by fetching current da
 
 The worker must not depend on a browser session or browser-held Realtime subscription to execute jobs.
 
-## 17. Error and Failure Data Flow
+## 18. Error and Failure Data Flow
 
 Errors must be classified before being stored or displayed.
 
@@ -541,7 +596,7 @@ Errors must be classified before being stored or displayed.
 
 Error messages shown to the administrator should be understandable and should not expose internal secrets.
 
-## 18. Cancellation Flow
+## 19. Cancellation Flow
 
 Campaign cancellation must be handled carefully.
 
@@ -554,7 +609,7 @@ Campaign cancellation must be handled carefully.
 
 A cancellation request cannot guarantee removal of messages already accepted by Telegram.
 
-## 19. Data Retention and Cleanup
+## 20. Data Retention and Cleanup
 
 The system must distinguish between operational data and sensitive authentication material.
 
@@ -581,7 +636,7 @@ Must follow stricter rules:
 - Revoke or invalidate access when required.
 - Avoid unnecessary copies of sensitive data.
 
-## 20. System Recovery Flow
+## 21. System Recovery Flow
 
 ### Worker restarts
 
@@ -610,7 +665,7 @@ If Supabase is unavailable:
 - Worker should use bounded retry with backoff for connectivity.
 - Any in-flight Telegram operation with an uncertain outcome must be reconciled later.
 
-## 21. Data-Flow Security Rules
+## 22. Data-Flow Security Rules
 
 1. All cloud communication must use secure transport.
 2. The worker must use restricted credentials.
@@ -623,7 +678,7 @@ If Supabase is unavailable:
 9. Campaign approval must be explicit.
 10. Job execution must be authorized and traceable.
 
-## 22. Final Architecture Principle
+## 23. Final Architecture Principle
 
 SAGA Engine follows a controlled data-flow model:
 

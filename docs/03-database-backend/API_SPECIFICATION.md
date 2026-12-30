@@ -191,19 +191,43 @@ Use secure, HTTP-only cookies for server-managed sessions where appropriate.
 
 ### 7.2 Worker authentication
 
-The local worker must authenticate independently of the browser.
+**Status:** Proposed architecture update; implementation not authorized.
 
-Recommended initial approach:
+The local worker must authenticate independently of the browser. Task 00.3 proposes an asymmetric signing identity in `../04-security/WORKER_IDENTITY_AND_CREDENTIAL_SECURITY.md`:
 
-- Provision a dedicated worker identity.
-- Authenticate it using a restricted credential or signed-token mechanism.
-- Validate the worker identity on every privileged operation.
-- Restrict the worker to its assigned owner and operational scope.
-- Support credential rotation and revocation.
+- The worker generates an Ed25519 signing key pair locally.
+- Supabase stores the public key and lifecycle state.
+- The worker signs every privileged request using the canonical request format.
+- Supabase derives the worker identity from the verified signing key rather than a caller-only `worker_id`.
+- Supabase verifies key status, timestamp, nonce, body hash, and replay ledger before executing RPC logic.
+- Revoked or suspended signing keys fail closed on every privileged request.
+- Worker permissions are limited to assigned challenge, account, heartbeat, and job operations.
+
+The worker's X25519 HPKE private key is separate from the Ed25519 signing private key. An HPKE public key may be registered only after signing identity verification and separate activation.
 
 Do not use the administrator's browser access token as a permanent worker credential.
 
-Do not place a Supabase service-role key in the worker's ordinary environment configuration unless a specific privileged operation genuinely requires it and has been isolated appropriately.
+Do not place a Supabase service-role key in the worker's ordinary environment configuration. A service-role key must not authenticate ordinary worker requests.
+
+### Proposed worker RPC contract
+
+The later implementation may expose operations equivalent to:
+
+- `create_worker_enrollment_authorization`
+- `redeem_worker_enrollment_authorization`
+- `activate_worker_enrollment`
+- `register_worker_identity_key`
+- `activate_worker_identity_key`
+- `register_worker_encryption_key`
+- `activate_worker_encryption_key`
+- `rotate_worker_credentials`
+- `suspend_worker`
+- `resume_worker`
+- `revoke_worker`
+- `worker_status`
+- `signed_worker_rpc_dispatch`
+
+Names are proposed and must be approved before implementation. Every operation must have explicit caller type, signing requirements, lifecycle checks, audit behavior, and owner scope.
 
 ### 7.3 Authorization matrix
 
@@ -574,6 +598,8 @@ Purpose:
 - Return permitted configuration.
 
 ### 9.2 Worker heartbeat
+
+**Proposed authentication:** Every heartbeat must be a signed worker request. The server derives and verifies the worker ID, active signing key, timestamp, nonce, canonical path, and body hash before updating heartbeat state. A caller-supplied worker ID is not proof of identity.
 
 Operation:
 
